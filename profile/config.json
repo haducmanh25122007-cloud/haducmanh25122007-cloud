@@ -1,0 +1,110 @@
+{
+  "username": "haducmanh25122007-cloud",
+  "name": "Slender",
+  "role": "Game Engineering · Windows Internals · Reverse Engineering",
+  "location": "",
+  "about": [
+    {
+      "message": "Building animated pixel-grid GitHub profile cards",
+      "date": "2026-12"
+    },
+    {
+      "message": "Exploring Windows internals & reverse engineering",
+      "date": "2026-12"
+    },
+    {
+      "message": "Developing PUBG cosmetic modding tools with Lua & Python",
+      "date": "2026-11"
+    },
+    {
+      "message": "Started game & systems engineering with C++, C, C# & Rust",
+      "date": "2026-02"
+    }
+  ],
+  "stack": [
+    {
+      "name": "C++",
+      "slug": "cplusplus"
+    },
+    {
+      "name": "C",
+      "slug": "c"
+    },
+    {
+      "name": "C#",
+      "slug": "csharp"
+    },
+    {
+      "name": "Rust",
+      "slug": "rust"
+    },
+    {
+      "name": "Python",
+      "slug": "python"
+    },
+    {
+      "name": "Lua",
+      "slug": "lua"
+    }
+  ],
+  "projects": [
+    {
+      "name": "PUBG-Cosmetic-Lab-Mod-Skin",
+      "url": "https://github.com/haducmanh25122007-cloud/PUBG-Cosmetic-Lab-Mod-Skin",
+      "description": "A PUBG cosmetic modification project featuring Lua source code, skin configurations, and documentation.",
+      "language": "Python",
+      "tags": [
+        "Lua",
+        "Python",
+        "Game Modding"
+      ]
+    },
+    {
+      "name": "cse122-2551271180",
+      "url": "https://github.com/haducmanh25122007-cloud/cse122-2551271180",
+      "description": "CSE122 coursework and web engineering experiments.",
+      "language": "HTML",
+      "tags": [
+        "HTML",
+        "Web",
+        "Coursework"
+      ]
+    },
+    {
+      "name": "timeline-history-demo-20261206",
+      "url": "https://github.com/haducmanh25122007-cloud/timeline-history-demo-20261206",
+      "description": "TimeLine BTL-09: interactive Vietnamese history teaching and learning demo.",
+      "language": "JavaScript",
+      "tags": [
+        "JavaScript",
+        "Timeline",
+        "Interactive"
+      ]
+    },
+    {
+      "name": "haducmanh25122007-cloud",
+      "url": "https://github.com/haducmanh25122007-cloud/haducmanh25122007-cloud",
+      "description": "Animated SVG GitHub profile cards built from contribution-graph squares.",
+      "language": "JavaScript",
+      "tags": [
+        "Node.js",
+        "SVG",
+        "Actions"
+      ]
+    }
+  ],
+  "links": [
+    {
+      "name": "GitHub",
+      "label": "@haducmanh25122007-cloud",
+      "url": "https://github.com/haducmanh25122007-cloud",
+      "slug": "github"
+    },
+    {
+      "name": "Telegram",
+      "label": "@SlendermanAIbot",
+      "url": "https://t.me/SlendermanAIbot",
+      "slug": "telegram"
+    }
+  ]
+}
