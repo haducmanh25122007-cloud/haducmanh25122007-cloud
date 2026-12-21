@@ -26,26 +26,30 @@ const THEMES = {
   dark: {
     bg: '#0d1117',
     card: '#161b22',
-    cardAlt: '#1c2128',
-    border: '#30363d',
-    text: '#e6edf3',
-    muted: '#8b949e',
-    cellEmpty: '#21262d',
-    accent: '#39d353',
-    accentSoft: '#26a641',
-    shades: ['#161b22', '#0e4429', '#006d32', '#26a641', '#39d353', '#56d364', '#7ee787']
+    cardAlt: '#1e1619',
+    border: '#4a2028',
+    text: '#f0f6fc',
+    muted: '#a39ba0',
+    cellEmpty: '#251b1f',
+    accent: '#ff2e4c',
+    accentSoft: '#dc2626',
+    accentBright: '#ff7b89',
+    shades: ['#161b22', '#4c0519', '#7f1d1d', '#b91c1c', '#ef4444', '#ff2e4c', '#ff7b89'],
+    langPalette: ['#ff2e4c', '#dc2626', '#fb7185', '#991b1b', '#fda4af', '#a39ba0']
   },
   light: {
     bg: '#ffffff',
-    card: '#f6f8fa',
+    card: '#fff9fa',
     cardAlt: '#ffffff',
-    border: '#d0d7de',
+    border: '#f0cfd4',
     text: '#1f2328',
     muted: '#656d76',
-    cellEmpty: '#ebedf0',
-    accent: '#1a7f37',
-    accentSoft: '#2da44e',
-    shades: ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39', '#19572b', '#0e4429']
+    cellEmpty: '#f5e6e8',
+    accent: '#dc2626',
+    accentSoft: '#b91c1c',
+    accentBright: '#ef4444',
+    shades: ['#f5e6e8', '#fecaca', '#fca5a5', '#f87171', '#ef4444', '#dc2626', '#991b1b'],
+    langPalette: ['#dc2626', '#ef4444', '#991b1b', '#f43f5e', '#f87171', '#656d76']
   }
 };
 
@@ -178,61 +182,99 @@ async function loadAvatarGrid() {
 
 function wrapSvg(w, h, theme, fontRule, extraCss, body) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" fill="none">
-<style>
-  ${fontRule}
-  * { box-sizing: border-box; }
-  text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
-  @keyframes popSquare {
-    0% { opacity: 0; transform: scale(0.35); }
-    6% { opacity: 1; transform: scale(1); }
-    85% { opacity: 1; transform: scale(1); }
-    93% { opacity: 0; transform: scale(0.35); }
-    100% { opacity: 0; transform: scale(0.35); }
-  }
-  @keyframes fadeSlide {
-    0% { opacity: 0; transform: translateY(6px); }
-    6% { opacity: 1; transform: translateY(0); }
-    85% { opacity: 1; transform: translateY(0); }
-    93% { opacity: 0; transform: translateY(-4px); }
-    100% { opacity: 0; transform: translateY(6px); }
-  }
-  @keyframes flipIn {
-    0% { opacity: 0; transform: scaleX(0.15); }
-    6% { opacity: 1; transform: scaleX(1); }
-    85% { opacity: 1; transform: scaleX(1); }
-    93% { opacity: 0; transform: scaleX(0.15); }
-    100% { opacity: 0; transform: scaleX(0.15); }
-  }
-  @keyframes dropBlock {
-    0% { opacity: 0; transform: translateY(-16px); }
-    6% { opacity: 1; transform: translateY(0); }
-    85% { opacity: 1; transform: translateY(0); }
-    93% { opacity: 0; transform: translateY(4px); }
-    100% { opacity: 0; transform: translateY(-16px); }
-  }
-  @keyframes nameSweep {
-    0%, 16% { filter: brightness(1); }
-    24% { filter: brightness(1.35); }
-    34%, 100% { filter: brightness(1); }
-  }
-  .sq { transform-box: fill-box; transform-origin: center; animation: popSquare 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
-  .line { animation: fadeSlide 12s ease infinite both; }
-  .flip { transform-box: fill-box; transform-origin: center; animation: flipIn 12s ease infinite both; }
-  .drop { animation: dropBlock 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
-  ${extraCss}
-  @media (prefers-reduced-motion: reduce) {
-    *, .sq, .line, .flip, .drop { animation: none !important; opacity: 1 !important; transform: none !important; }
-  }
-</style>
-<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${theme.card}" stroke="${theme.border}"/>
-${body}
-</svg>
-`;
+  <style>
+    ${fontRule}
+    * { box-sizing: border-box; }
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @keyframes popSquare {
+      0% { opacity: 0; transform: scale(0.3); }
+      6% { opacity: 1; transform: scale(1.08); }
+      9% { opacity: 1; transform: scale(1); }
+      88% { opacity: 1; transform: scale(1); }
+      95% { opacity: 0; transform: scale(0.3); }
+      100% { opacity: 0; transform: scale(0.3); }
+    }
+    @keyframes fadeSlide {
+      0% { opacity: 0; transform: translateY(7px); }
+      6% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 1; transform: translateY(0); }
+      95% { opacity: 0; transform: translateY(-4px); }
+      100% { opacity: 0; transform: translateY(7px); }
+    }
+    @keyframes flipIn {
+      0% { opacity: 0; transform: scaleX(0.15); }
+      6% { opacity: 1; transform: scaleX(1); }
+      88% { opacity: 1; transform: scaleX(1); }
+      95% { opacity: 0; transform: scaleX(0.15); }
+      100% { opacity: 0; transform: scaleX(0.15); }
+    }
+    @keyframes dropBlock {
+      0% { opacity: 0; transform: translateY(-18px); }
+      6% { opacity: 1; transform: translateY(0); }
+      88% { opacity: 1; transform: translateY(0); }
+      95% { opacity: 0; transform: translateY(4px); }
+      100% { opacity: 0; transform: translateY(-18px); }
+    }
+    @keyframes shimmerCell {
+      0%, 100% { opacity: 0.58; }
+      50% { opacity: 1; }
+    }
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.55; transform: scale(0.88); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: 0.78; transform: scale(0.95); filter: brightness(1); }
+      50% { opacity: 1; transform: scale(1.08); filter: brightness(1.35); }
+    }
+    @keyframes barPulse {
+      0%, 100% { opacity: 0.76; filter: brightness(0.95); }
+      50% { opacity: 1; filter: brightness(1.38); }
+    }
+    @keyframes blinkCursor {
+      0%, 48% { opacity: 1; }
+      52%, 100% { opacity: 0.12; }
+    }
+    @keyframes nameSweep {
+      0%, 18% { filter: brightness(1); transform: scale(1); }
+      32% { filter: brightness(1.6) drop-shadow(0 0 6px ${theme.accent}); transform: scale(1.08); }
+      48%, 100% { filter: brightness(1); transform: scale(1); }
+    }
+    @keyframes scanSweep {
+      0% { transform: translateX(-280px); opacity: 0; }
+      10% { opacity: 0.9; }
+      90% { opacity: 0.9; }
+      100% { transform: translateX(${w + 120}px); opacity: 0; }
+    }
+    @keyframes borderBreath {
+      0%, 100% { stroke-opacity: 0.65; }
+      50% { stroke-opacity: 1; }
+    }
+    .sq { transform-box: fill-box; transform-origin: center; animation: popSquare 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    .sq-live { transform-box: fill-box; transform-origin: center; animation: popSquare 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both, shimmerCell 3.2s ease-in-out infinite; }
+    .line { animation: fadeSlide 10s ease infinite both; }
+    .flip { transform-box: fill-box; transform-origin: center; animation: flipIn 10s ease infinite both; }
+    .drop { animation: dropBlock 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both; }
+    .drop-live { animation: dropBlock 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both, barPulse 2.6s ease-in-out infinite; }
+    .pulse-dot { transform-box: fill-box; transform-origin: center; animation: pulseDot 2s ease-in-out infinite; }
+    .cursor-blink { animation: blinkCursor 1s ease-in-out infinite; }
+    .twinkle { animation: shimmerCell 4.2s ease-in-out infinite; }
+    .card-frame { animation: borderBreath 4s ease-in-out infinite; }
+    ${extraCss}
+    @media (prefers-reduced-motion: reduce) {
+      *, .sq, .sq-live, .line, .flip, .drop, .drop-live, .pulse-dot, .cursor-blink, .twinkle, .card-frame {
+        animation: none !important; opacity: 1 !important; transform: none !important; filter: none !important;
+      }
+    }
+  </style>
+  <rect class="card-frame" x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="12" fill="${theme.card}" stroke="${theme.border}"/>
+  ${body}
+</svg>`;
 }
 
 async function renderHeader(theme, avatarGrid) {
   const w = 1280, h = 420;
-  const subText = config.location ? `${config.role}  ·  ${config.location}` : config.role;
+  const subText = config.location ? `${config.role} · ${config.location}` : config.role;
   const handleText = `@${config.username}`;
   const fontRule = await fontCss(subText + handleText + 'PROFILE // animated square-grid profile');
 
@@ -244,10 +286,16 @@ async function renderHeader(theme, avatarGrid) {
       const x = 44 + c * 8.5;
       const y = 40 + r * 8.5;
       if (shadeIdx === 0) {
-        avatarRects += `<rect x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${fill}" opacity="0.45"/>`;
+        if ((r * 7 + c * 13) % 9 === 0) {
+          const td = (((r + c) * 90) % 2400).toFixed(0);
+          avatarRects += `<rect class="twinkle" style="animation-delay:${td}ms" x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${theme.shades[1]}" opacity="0.45"/>`;
+        } else {
+          avatarRects += `<rect x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${fill}" opacity="0.42"/>`;
+        }
       } else {
-        const delay = (((r + c) * 18) % 1400).toFixed(0);
-        avatarRects += `<rect class="sq" style="animation-delay:${delay}ms" x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${fill}"/>`;
+        const delay = (((r + c) * 18) % 1200).toFixed(0);
+        const pulseDelay = (((r * 19 + c * 29) % 2800)).toFixed(0);
+        avatarRects += `<rect class="sq-live" style="animation-delay:${delay}ms,${pulseDelay}ms" x="${x}" y="${y}" width="7" height="7" rx="1.5" fill="${fill}"/>`;
       }
     }
   }
@@ -277,23 +325,47 @@ async function renderHeader(theme, avatarGrid) {
       const isLit = grid[r][c];
       const seed = (r * 31 + c * 17) % 5;
       if (isLit) {
-        const delay = 220 + c * 28 + r * 12;
-        nameRects += `<rect class="sq name-lit" style="animation-delay:${delay}ms" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3" fill="${theme.accent}"/>`;
+        const popDelay = 180 + c * 24 + r * 10;
+        const sweepDelay = c * 42 + r * 18;
+        nameRects += `<rect class="sq name-lit" style="animation-delay:${popDelay}ms,${sweepDelay}ms" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3" fill="${theme.accent}"/>`;
       } else {
         const bgShade = seed === 0 ? theme.shades[1] : theme.cellEmpty;
-        nameRects += `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3" fill="${bgShade}" opacity="0.55"/>`;
+        if (seed === 0) {
+          const td = ((c * 110 + r * 70) % 2400).toFixed(0);
+          nameRects += `<rect class="twinkle" style="animation-delay:${td}ms" x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3" fill="${bgShade}" opacity="0.6"/>`;
+        } else {
+          nameRects += `<rect x="${x}" y="${y}" width="${sqSize}" height="${sqSize}" rx="3" fill="${bgShade}" opacity="0.5"/>`;
+        }
       }
     }
   }
 
-  const extraCss = `.name-lit { animation: popSquare 12s cubic-bezier(0.22, 1, 0.36, 1) infinite both, nameSweep 12s ease-in-out infinite; }`;
+  const extraCss = `
+    .name-lit { transform-box: fill-box; transform-origin: center; animation: popSquare 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both, nameSweep 3.8s ease-in-out infinite; }
+    .scan-bar { animation: scanSweep 5.5s linear infinite; }
+  `;
+
   const body = `
+    <defs>
+      <linearGradient id="redScan" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="${theme.accent}" stop-opacity="0"/>
+        <stop offset="50%" stop-color="${theme.accent}" stop-opacity="0.11"/>
+        <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0"/>
+      </linearGradient>
+      <clipPath id="headerClip">
+        <rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="12"/>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#headerClip)">
+      <rect class="scan-bar" x="0" y="0" width="240" height="${h}" fill="url(#redScan)"/>
+    </g>
+    <rect x="36" y="0.5" width="160" height="3" rx="1.5" fill="${theme.accent}" class="pulse-dot"/>
     <g>${avatarRects}</g>
     <text x="432" y="54" fill="${theme.muted}" font-size="13" letter-spacing="1.5">PROFILE // ${esc(handleText)}</text>
     <g>${nameRects}</g>
-    <text class="line" style="animation-delay:650ms" x="432" y="314" fill="${theme.text}" font-size="21" font-weight="400">${esc(subText)}</text>
-    <rect class="sq" style="animation-delay:800ms" x="432" y="338" width="12" height="12" rx="2" fill="${theme.accent}"/>
-    <text class="line" style="animation-delay:850ms" x="454" y="349" fill="${theme.muted}" font-size="14">${esc(handleText)} · animated square-grid profile</text>
+    <text class="line" style="animation-delay:550ms" x="432" y="314" fill="${theme.text}" font-size="21" font-weight="400">${esc(subText)}</text>
+    <rect class="pulse-dot" x="432" y="338" width="12" height="12" rx="2" fill="${theme.accent}"/>
+    <text class="line" style="animation-delay:720ms" x="454" y="349" fill="${theme.muted}" font-size="14">${esc(handleText)} · animated square-grid profile</text>
   `;
   return wrapSvg(w, h, theme, fontRule, extraCss, body);
 }
@@ -309,32 +381,44 @@ async function renderAbout(theme) {
   let rowsSvg = '';
   const lineTop = 94;
   const lineBottom = lineTop + Math.max(0, items.length - 1) * rowH;
+  const branchLen = Math.max(10, lineBottom - lineTop);
   if (items.length > 1) {
-    rowsSvg += `<line class="line" style="animation-delay:150ms" x1="58" y1="${lineTop}" x2="58" y2="${lineBottom}" stroke="${theme.accentSoft}" stroke-width="2.5" stroke-dasharray="4 3"/>`;
+    rowsSvg += `<line class="branch-draw" x1="58" y1="${lineTop}" x2="58" y2="${lineBottom}" stroke="${theme.accentSoft}" stroke-width="2.5" stroke-dasharray="6 4"/>`;
   }
 
   items.forEach((item, idx) => {
     const y = lineTop + idx * rowH;
     const hash = createHash('sha1').update(item.message + item.date).digest('hex').slice(0, 7);
-    const delay = 180 + idx * 180;
+    const delay = 140 + idx * 160;
     const isHead = idx === 0;
     rowsSvg += `
       <g class="line" style="animation-delay:${delay}ms">
-        <rect x="51" y="${y - 7}" width="14" height="14" rx="3" fill="${isHead ? theme.accent : theme.card}" stroke="${theme.accent}" stroke-width="2"/>
+        <rect ${isHead ? 'class="pulse-dot"' : ''} x="51" y="${y - 7}" width="14" height="14" rx="3" fill="${isHead ? theme.accent : theme.card}" stroke="${theme.accent}" stroke-width="2"/>
         <text x="84" y="${y + 5}" fill="${theme.accent}" font-size="15">${hash}</text>
-        ${isHead ? `<rect x="160" y="${y - 13}" width="136" height="24" rx="4" fill="${theme.shades[1]}" stroke="${theme.accentSoft}"/><text x="171" y="${y + 4}" fill="${theme.accent}" font-size="13">(HEAD -&gt; main)</text>` : ''}
+        ${isHead ? `<rect x="160" y="${y - 13}" width="136" height="24" rx="4" fill="${theme.shades[1]}" stroke="${theme.accentSoft}"/><text x="171" y="${y + 4}" fill="${theme.accentBright}" font-size="13">(HEAD -&gt; main)</text>` : ''}
         <text x="${isHead ? 312 : 164}" y="${y + 5}" fill="${theme.text}" font-size="15">${esc(item.message)}</text>
         <text x="1236" y="${y + 5}" text-anchor="end" fill="${theme.muted}" font-size="14">${esc(item.date)}</text>
       </g>
     `;
   });
 
+  const extraCss = `
+    @keyframes branchFlow {
+      0% { stroke-dashoffset: ${branchLen}; opacity: 0.3; }
+      18% { stroke-dashoffset: 0; opacity: 1; }
+      88% { stroke-dashoffset: 0; opacity: 1; }
+      100% { stroke-dashoffset: -${branchLen}; opacity: 0.3; }
+    }
+    .branch-draw { animation: branchFlow 10s ease-in-out infinite; }
+  `;
+
   const body = `
-    <rect x="34" y="28" width="12" height="12" rx="2" fill="${theme.accent}"/>
+    <rect class="pulse-dot" x="34" y="28" width="12" height="12" rx="2" fill="${theme.accent}"/>
     <text x="56" y="39" fill="${theme.muted}" font-size="14">$ git log --graph --oneline</text>
+    <rect class="cursor-blink" x="292" y="27" width="8" height="15" rx="1.5" fill="${theme.accent}"/>
     ${rowsSvg}
   `;
-  return wrapSvg(w, h, theme, fontRule, '', body);
+  return wrapSvg(w, h, theme, fontRule, extraCss, body);
 }
 
 async function renderStack(theme) {
@@ -353,12 +437,14 @@ async function renderStack(theme) {
     const c = idx % cols;
     const x = 34 + c * (tileW + gap);
     const y = 64 + r * (tileH + gap);
-    const delay = 140 + idx * 120;
+    const delay = 120 + idx * 110;
+    const glowDelay = idx * 320;
     const iconPath = resolveIcon(item.slug);
     tiles += `
       <g class="flip" style="animation-delay:${delay}ms">
         <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="8" fill="${theme.cardAlt}" stroke="${theme.border}"/>
-        <rect x="${x + 10}" y="${y + 10}" width="6" height="6" rx="1.5" fill="${theme.accent}"/>
+        <rect class="pulse-dot" style="animation-delay:${glowDelay}ms" x="${x + 10}" y="${y + 10}" width="6" height="6" rx="1.5" fill="${theme.accent}"/>
+        <rect class="twinkle" style="animation-delay:${glowDelay}ms" x="${x + 20}" y="${y + tileH - 3}" width="${tileW - 40}" height="2.5" rx="1.25" fill="${theme.accentSoft}"/>
         <g transform="translate(${x + 53}, ${y + 22}) scale(1.5)">
           <path d="${iconPath}" fill="${theme.text}"/>
         </g>
@@ -368,7 +454,7 @@ async function renderStack(theme) {
   });
 
   const body = `
-    <rect x="34" y="28" width="12" height="12" rx="2" fill="${theme.accent}"/>
+    <rect class="pulse-dot" x="34" y="28" width="12" height="12" rx="2" fill="${theme.accent}"/>
     <text x="56" y="39" fill="${theme.muted}" font-size="14">stack // tools &amp; languages</text>
     ${tiles}
   `;
@@ -386,11 +472,10 @@ async function renderStats(theme) {
     { label: 'Repos', val: s.repos || 0 }
   ];
   const fontRule = await fontCss('stats // github activity' + metrics.map(m => m.label + m.val).join(''));
-
   const maxLog = Math.max(...metrics.map(m => Math.log10(m.val + 1)), Math.log10(50));
+
   let towers = '';
   const colW = 108, startX = 45, baseY = 232;
-
   metrics.forEach((m, idx) => {
     const cx = startX + idx * colW + colW / 2;
     const blocks = m.val === 0 ? 1 : Math.min(10, Math.max(2, Math.round((Math.log10(m.val + 1) / maxLog) * 10)));
@@ -399,11 +484,16 @@ async function renderStats(theme) {
       const by = baseY - (b + 1) * (bh + bgap);
       const shadeIdx = m.val === 0 ? 0 : Math.min(6, 1 + Math.floor((b / 10) * 6));
       const fill = shadeIdx === 0 ? theme.cellEmpty : theme.shades[shadeIdx];
-      const delay = 140 + idx * 140 + b * 45;
-      towers += `<rect class="drop" style="animation-delay:${delay}ms" x="${cx - bw / 2}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${fill}"/>`;
+      const delay = 120 + idx * 120 + b * 40;
+      const waveDelay = idx * 220 + b * 110;
+      if (m.val === 0) {
+        towers += `<rect class="drop" style="animation-delay:${delay}ms" x="${cx - bw / 2}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${fill}"/>`;
+      } else {
+        towers += `<rect class="drop-live" style="animation-delay:${delay}ms,${waveDelay}ms" x="${cx - bw / 2}" y="${by}" width="${bw}" height="${bh}" rx="3" fill="${fill}"/>`;
+      }
     }
     const topY = baseY - blocks * (bh + bgap) - 10;
-    const labelDelay = 200 + idx * 140 + blocks * 45;
+    const labelDelay = 180 + idx * 120 + blocks * 40;
     towers += `
       <text class="line" style="animation-delay:${labelDelay}ms" x="${cx}" y="${topY}" text-anchor="middle" fill="${theme.text}" font-size="16">${m.val}</text>
       <text x="${cx}" y="256" text-anchor="middle" fill="${theme.muted}" font-size="13">${m.label}</text>
@@ -411,7 +501,7 @@ async function renderStats(theme) {
   });
 
   const body = `
-    <rect x="28" y="26" width="12" height="12" rx="2" fill="${theme.accent}"/>
+    <rect class="pulse-dot" x="28" y="26" width="12" height="12" rx="2" fill="${theme.accent}"/>
     <text x="50" y="37" fill="${theme.muted}" font-size="14">stats // github activity</text>
     ${towers}
   `;
@@ -423,16 +513,21 @@ async function renderLanguages(theme) {
   let langs = (gh.languages || []).slice(0, 5);
   if (langs.length === 0) {
     langs = [
-      { name: 'JavaScript', color: '#f1e05a', percent: 40 },
-      { name: 'Python', color: '#3572A5', percent: 30 },
-      { name: 'HTML', color: '#e34c26', percent: 20 },
-      { name: 'Lua', color: '#000080', percent: 10 }
+      { name: 'JavaScript', percent: 40 },
+      { name: 'Python', percent: 30 },
+      { name: 'HTML', percent: 20 },
+      { name: 'Lua', percent: 10 }
     ];
   }
   const sumTop = langs.reduce((s, l) => s + l.percent, 0);
   if (sumTop < 99.5 && gh.languages?.length > 5) {
-    langs.push({ name: 'Other', color: theme.muted, percent: Number((100 - sumTop).toFixed(2)) });
+    langs.push({ name: 'Other', percent: Number((100 - sumTop).toFixed(2)) });
   }
+  langs = langs.map((l, idx) => ({
+    ...l,
+    themeColor: theme.langPalette[idx % theme.langPalette.length]
+  }));
+
   const totalPct = langs.reduce((s, l) => s + l.percent, 0) || 1;
   const rawCounts = langs.map(l => (l.percent / totalPct) * 100);
   const counts = rawCounts.map(Math.floor);
@@ -442,7 +537,7 @@ async function renderLanguages(theme) {
 
   const cells = [];
   langs.forEach((l, idx) => {
-    for (let c = 0; c < counts[idx]; c++) cells.push(l.color || theme.accent);
+    for (let c = 0; c < counts[idx]; c++) cells.push(l.themeColor || theme.accent);
   });
 
   const allText = 'languages // 100 squares' + langs.map(l => l.name + '%').join('');
@@ -455,17 +550,18 @@ async function renderLanguages(theme) {
     const c = i % 10;
     const x = gx + c * (size + gap);
     const y = gy + r * (size + gap);
-    const delay = 100 + i * 12;
-    gridSvg += `<rect class="sq" style="animation-delay:${delay}ms" x="${x}" y="${y}" width="${size}" height="${size}" rx="3" fill="${cells[i] || theme.cellEmpty}"/>`;
+    const delay = 80 + i * 11;
+    const waveDelay = (r + c) * 140;
+    gridSvg += `<rect class="sq-live" style="animation-delay:${delay}ms,${waveDelay}ms" x="${x}" y="${y}" width="${size}" height="${size}" rx="3" fill="${cells[i] || theme.cellEmpty}"/>`;
   }
 
   let legendSvg = '';
   langs.forEach((l, idx) => {
     const ly = 82 + idx * 32;
-    const delay = 200 + idx * 120;
+    const delay = 180 + idx * 100;
     legendSvg += `
       <g class="line" style="animation-delay:${delay}ms">
-        <rect x="260" y="${ly - 11}" width="12" height="12" rx="2.5" fill="${l.color || theme.accent}"/>
+        <rect x="260" y="${ly - 11}" width="12" height="12" rx="2.5" fill="${l.themeColor || theme.accent}"/>
         <text x="282" y="${ly}" fill="${theme.text}" font-size="14">${esc(l.name)}</text>
         <text x="596" y="${ly}" text-anchor="end" fill="${theme.muted}" font-size="14">${counts[idx]}%</text>
       </g>
@@ -473,7 +569,7 @@ async function renderLanguages(theme) {
   });
 
   const body = `
-    <rect x="28" y="26" width="12" height="12" rx="2" fill="${theme.accent}"/>
+    <rect class="pulse-dot" x="28" y="26" width="12" height="12" rx="2" fill="${theme.accent}"/>
     <text x="50" y="37" fill="${theme.muted}" font-size="14">languages // 100 squares</text>
     ${gridSvg}
     ${legendSvg}
@@ -492,14 +588,7 @@ async function renderStreak(theme) {
   const allText = `streak // contribution yearTotal ContributionsCurrent StreakLongest Streakdays past 12 months ready to build->${total}${current.count}${longest.count}${current.start || ''}${current.end || ''}${longest.start || ''}${longest.end || ''}`;
   const fontRule = await fontCss(allText);
 
-  const levelMap = {
-    NONE: 0,
-    FIRST_QUARTILE: 1,
-    SECOND_QUARTILE: 2,
-    THIRD_QUARTILE: 4,
-    FOURTH_QUARTILE: 6
-  };
-
+  const levelMap = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 4, FOURTH_QUARTILE: 6 };
   let gridSvg = '';
   const gx = 36, gy = 72, size = 12, gap = 3;
   let streakStep = 0;
@@ -514,14 +603,22 @@ async function renderStreak(theme) {
       const shadeIdx = day ? (levelMap[day.contributionLevel] ?? 0) : 0;
       const fill = inLongest ? theme.accent : (shadeIdx === 0 ? theme.cellEmpty : theme.shades[shadeIdx]);
       if (inLongest) {
-        const delay = 280 + streakStep * 45;
+        const delay = 220 + streakStep * 45;
+        const glowDelay = streakStep * 180;
         streakStep++;
-        gridSvg += `<rect class="sq" style="animation-delay:${delay}ms" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}"/>`;
+        gridSvg += `<rect class="streak-sq" style="animation-delay:${delay}ms,${glowDelay}ms" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}"/>`;
+      } else if (shadeIdx > 0) {
+        const td = ((wi * 45 + di * 90) % 2400).toFixed(0);
+        gridSvg += `<rect class="twinkle" style="animation-delay:${td}ms" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}"/>`;
       } else {
-        gridSvg += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}" opacity="${shadeIdx === 0 ? 0.55 : 0.85}"/>`;
+        gridSvg += `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${fill}" opacity="0.52"/>`;
       }
     }
   }
+
+  const extraCss = `
+    .streak-sq { transform-box: fill-box; transform-origin: center; animation: popSquare 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both, pulseGlow 2.4s ease-in-out infinite; }
+  `;
 
   const statsX = 856;
   const blocks = [
@@ -529,14 +626,13 @@ async function renderStreak(theme) {
     { title: 'Current Streak', val: `${current.count} days`, sub: current.start ? `${current.start} -> ${current.end}` : 'ready to build' },
     { title: 'Longest Streak', val: `${longest.count} days`, sub: longest.start ? `${longest.start} -> ${longest.end}` : 'past 12 months' }
   ];
-
   let cardsSvg = '';
   blocks.forEach((b, idx) => {
     const cy = 62 + idx * 58;
     cardsSvg += `
-      <g class="line" style="animation-delay:${240 + idx * 140}ms">
+      <g class="line" style="animation-delay:${200 + idx * 120}ms">
         <rect x="${statsX}" y="${cy}" width="390" height="48" rx="7" fill="${theme.cardAlt}" stroke="${theme.border}"/>
-        <rect x="${statsX + 14}" y="${cy + 18}" width="10" height="10" rx="2" fill="${idx === 2 ? theme.accent : theme.accentSoft}"/>
+        <rect class="pulse-dot" style="animation-delay:${idx * 300}ms" x="${statsX + 14}" y="${cy + 18}" width="10" height="10" rx="2" fill="${idx === 2 ? theme.accent : theme.accentSoft}"/>
         <text x="${statsX + 34}" y="${cy + 23}" fill="${theme.text}" font-size="13">${b.title}</text>
         <text x="${statsX + 34}" y="${cy + 39}" fill="${theme.muted}" font-size="11">${esc(b.sub)}</text>
         <text x="${statsX + 374}" y="${cy + 29}" text-anchor="end" fill="${theme.accent}" font-size="16">${esc(b.val)}</text>
@@ -545,19 +641,19 @@ async function renderStreak(theme) {
   });
 
   const body = `
-    <rect x="34" y="28" width="12" height="12" rx="2" fill="${theme.accent}"/>
+    <rect class="pulse-dot" x="34" y="28" width="12" height="12" rx="2" fill="${theme.accent}"/>
     <text x="56" y="39" fill="${theme.muted}" font-size="14">streak // contribution year</text>
     ${gridSvg}
     ${cardsSvg}
   `;
-  return wrapSvg(w, h, theme, fontRule, '', body);
+  return wrapSvg(w, h, theme, fontRule, extraCss, body);
 }
 
 async function renderProject(theme, proj, idx) {
   const w = 630, h = 210;
   const lines = wrapText(proj.description, 56);
   const tags = (proj.tags || []).slice(0, 3);
-  const allText = proj.name + lines.join('') + proj.language + tags.join('');
+  const allText = proj.name + lines.join('') + proj.language + tags.join('') + 'Code';
   const fontRule = await fontCss(allText);
 
   let tagsSvg = '';
@@ -565,7 +661,7 @@ async function renderProject(theme, proj, idx) {
   tags.forEach((tag, ti) => {
     const tw = Math.max(54, tag.length * 8.2 + 20);
     tagsSvg += `
-      <g class="sq" style="animation-delay:${280 + ti * 80}ms">
+      <g class="sq" style="animation-delay:${240 + ti * 70}ms">
         <rect x="${tx}" y="154" width="${tw}" height="26" rx="5" fill="${theme.cardAlt}" stroke="${theme.border}"/>
         <text x="${tx + tw / 2}" y="171" text-anchor="middle" fill="${theme.muted}" font-size="12">${esc(tag)}</text>
       </g>
@@ -574,12 +670,13 @@ async function renderProject(theme, proj, idx) {
   });
 
   const body = `
-    <rect class="sq" style="animation-delay:${100 + idx * 80}ms" x="28" y="28" width="14" height="14" rx="3" fill="${theme.accent}"/>
-    <text class="line" style="animation-delay:140ms" x="52" y="40" fill="${theme.text}" font-size="18">${esc(proj.name)}</text>
-    <text class="line" style="animation-delay:200ms" x="28" y="84" fill="${theme.muted}" font-size="14">${esc(lines[0] || '')}</text>
-    ${lines[1] ? `<text class="line" style="animation-delay:230ms" x="28" y="106" fill="${theme.muted}" font-size="14">${esc(lines[1])}</text>` : ''}
+    <rect class="twinkle" style="animation-delay:${idx * 300}ms" x="28" y="0.5" width="90" height="2.5" rx="1.25" fill="${theme.accent}"/>
+    <rect class="pulse-dot" style="animation-delay:${idx * 250}ms" x="28" y="28" width="14" height="14" rx="3" fill="${theme.accent}"/>
+    <text class="line" style="animation-delay:120ms" x="52" y="40" fill="${theme.text}" font-size="18">${esc(proj.name)}</text>
+    <text class="line" style="animation-delay:180ms" x="28" y="84" fill="${theme.muted}" font-size="14">${esc(lines[0] || '')}</text>
+    ${lines[1] ? `<text class="line" style="animation-delay:210ms" x="28" y="106" fill="${theme.muted}" font-size="14">${esc(lines[1])}</text>` : ''}
     ${tagsSvg}
-    <rect x="590" y="160" width="10" height="10" rx="2" fill="${theme.accentSoft}"/>
+    <rect class="pulse-dot" style="animation-delay:${idx * 250 + 150}ms" x="590" y="160" width="10" height="10" rx="2" fill="${theme.accentSoft}"/>
     <text x="580" y="170" text-anchor="end" fill="${theme.text}" font-size="13">${esc(proj.language || 'Code')}</text>
   `;
   return wrapSvg(w, h, theme, fontRule, '', body);
@@ -590,12 +687,13 @@ async function renderLink(theme, link, idx) {
   const fontRule = await fontCss(link.name + link.label);
   const iconPath = resolveIcon(link.slug);
   const body = `
-    <rect class="sq" style="animation-delay:${120 + idx * 100}ms" x="18" y="22" width="48" height="48" rx="8" fill="${theme.cardAlt}" stroke="${theme.border}"/>
+    <rect class="sq-live" style="animation-delay:${100 + idx * 90}ms,${idx * 400}ms" x="18" y="22" width="48" height="48" rx="8" fill="${theme.cardAlt}" stroke="${theme.border}"/>
     <g transform="translate(30, 34) scale(1)">
       <path d="${iconPath}" fill="${theme.accent}"/>
     </g>
-    <text class="line" style="animation-delay:${180 + idx * 100}ms" x="80" y="41" fill="${theme.text}" font-size="16">${esc(link.name)}</text>
-    <text class="line" style="animation-delay:${220 + idx * 100}ms" x="80" y="62" fill="${theme.muted}" font-size="12">${esc(link.label)}</text>
+    <text class="line" style="animation-delay:${160 + idx * 90}ms" x="80" y="41" fill="${theme.text}" font-size="16">${esc(link.name)}</text>
+    <text class="line" style="animation-delay:${200 + idx * 90}ms" x="80" y="62" fill="${theme.muted}" font-size="12">${esc(link.label)}</text>
+    <rect class="pulse-dot" style="animation-delay:${idx * 350}ms" x="281" y="16" width="8" height="8" rx="2" fill="${theme.accent}"/>
   `;
   return wrapSvg(w, h, theme, fontRule, '', body);
 }
@@ -607,16 +705,21 @@ async function renderFooter(theme) {
   const totalSquares = 32;
   for (let i = 0; i < totalSquares; i++) {
     const x = 34 + i * 18;
-    const delay = 140 + i * 35;
+    const delay = 120 + i * 32;
+    const waveDelay = i * 65;
     const shade = theme.shades[Math.min(6, 2 + Math.floor((i / totalSquares) * 5))];
-    bar += `<rect class="sq" style="animation-delay:${delay}ms" x="${x}" y="66" width="13" height="13" rx="2.5" fill="${shade}"/>`;
+    bar += `<rect class="bar-sq" style="animation-delay:${delay}ms,${waveDelay}ms" x="${x}" y="66" width="13" height="13" rx="2.5" fill="${shade}"/>`;
   }
+  const extraCss = `
+    .bar-sq { transform-box: fill-box; transform-origin: center; animation: popSquare 10s cubic-bezier(0.22, 1, 0.36, 1) infinite both, barPulse 2.4s ease-in-out infinite; }
+  `;
   const body = `
     <text x="34" y="42" fill="${theme.muted}" font-size="15">$ git push origin main</text>
+    <rect class="cursor-blink" x="242" y="29" width="8" height="15" rx="1.5" fill="${theme.accent}"/>
     ${bar}
-    <text class="line" style="animation-delay:1260ms" x="1246" y="78" text-anchor="end" fill="${theme.accent}" font-size="14">Everything up-to-date</text>
+    <text class="line" style="animation-delay:1140ms" x="1246" y="78" text-anchor="end" fill="${theme.accent}" font-size="14">Everything up-to-date</text>
   `;
-  return wrapSvg(w, h, theme, fontRule, '', body);
+  return wrapSvg(w, h, theme, fontRule, extraCss, body);
 }
 
 const avatarGrid = await loadAvatarGrid();
