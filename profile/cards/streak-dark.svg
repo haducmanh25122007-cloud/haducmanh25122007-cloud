@@ -97,7 +97,7 @@
         <rect class="pulse-dot" style="animation-delay:0ms" x="870" y="80" width="10" height="10" rx="2" fill="#dc2626"/>
         <text x="890" y="85" fill="#f0f6fc" font-size="13">Total Contributions</text>
         <text x="890" y="101" fill="#a39ba0" font-size="11">past 12 months</text>
-        <text x="1230" y="91" text-anchor="end" fill="#ff2e4c" font-size="16">386</text>
+        <text x="1230" y="91" text-anchor="end" fill="#ff2e4c" font-size="16">435</text>
       </g>
     
       <g class="line" style="animation-delay:320ms">
