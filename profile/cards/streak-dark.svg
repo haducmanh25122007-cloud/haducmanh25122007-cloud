@@ -104,8 +104,8 @@
         <rect x="856" y="120" width="390" height="48" rx="7" fill="#1e1619" stroke="#4a2028"/>
         <rect class="pulse-dot" style="animation-delay:300ms" x="870" y="138" width="10" height="10" rx="2" fill="#dc2626"/>
         <text x="890" y="143" fill="#f0f6fc" font-size="13">Current Streak</text>
-        <text x="890" y="159" fill="#a39ba0" font-size="11">2026-12-18 -&gt; 2026-12-23</text>
-        <text x="1230" y="149" text-anchor="end" fill="#ff2e4c" font-size="16">6 days</text>
+        <text x="890" y="159" fill="#a39ba0" font-size="11">ready to build</text>
+        <text x="1230" y="149" text-anchor="end" fill="#ff2e4c" font-size="16">0 days</text>
       </g>
     
       <g class="line" style="animation-delay:440ms">
